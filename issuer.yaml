@@ -1,0 +1,15 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: navidrome
+  namespace: music
+spec:
+  acme:
+      email: alexzaets.dev@gmail.com
+      server: https://acme-v02.api.letsencrypt.org/directory
+      privateKeySecretRef:
+        name: issuer-secret
+      solvers:
+      - http01:
+          ingress:
+            name: navidrome

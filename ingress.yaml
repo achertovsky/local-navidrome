@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/issuer: navidrome
+    traefik.ingress.kubernetes.io/router.middlewares: music-https-navidrome@kubernetescrd
+  name: navidrome
+  namespace: music
+spec:
+  rules:
+  - host: "music.chertovsky.com"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: navidrome
+            port:
+              number: 4533
+  tls:
+    - hosts:
+      - "music.chertovsky.com"
+      secretName: ingress-secret
