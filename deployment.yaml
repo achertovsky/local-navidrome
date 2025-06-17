@@ -25,6 +25,11 @@ spec:
             limits:
               memory: 50Mi
               cpu: 0.1
+          env:
+            - name: ND_MUSICFOLDER
+              value: "/data/music"
+            - name: ND_DATAFOLDER
+              value: "/data/data"
           volumeMounts:
             - name: navidrome-data
               mountPath: /data
