@@ -9,7 +9,7 @@ metadata:
 spec:
   storageClassName: manual
   capacity:
-    storage: 20Gi
+    storage: 900Gi
   accessModes:
     - ReadWriteOnce
   hostPath:
