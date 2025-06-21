@@ -32,8 +32,13 @@ spec:
               value: "/data/data"
           volumeMounts:
             - name: navidrome-data
-              mountPath: /data
+              mountPath: /data/data
+            - name: my-music
+              mountPath: /data/music
       volumes:
         - name: navidrome-data
           persistentVolumeClaim:
-            claimName: navidrome
+            claimName: navidrome-data
+        - name: my-music
+          persistentVolumeClaim:
+            claimName: my-music

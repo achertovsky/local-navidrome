@@ -1,7 +1,27 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: navidrome
+  name: navidrome-data
+  namespace: music
+  labels:
+    app: navidrome
+    type: local
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  selector:
+    matchLabels:
+      app: navidrome
+      type: local
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: my-music
   namespace: music
   labels:
     app: navidrome
@@ -13,3 +33,7 @@ spec:
   resources:
     requests:
       storage: 900Gi
+  selector:
+    matchLabels:
+      app: navidrome
+      type: local
