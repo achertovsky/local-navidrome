@@ -23,8 +23,8 @@ spec:
             - containerPort: 4533
           resources:
             limits:
-              memory: 50Mi
-              cpu: 0.1
+              memory: 250Mi
+              cpu: 0.15
           env:
             - name: ND_MUSICFOLDER
               value: "/data/music"

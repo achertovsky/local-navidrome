@@ -5,5 +5,5 @@ metadata:
   namespace: music
 spec:
   hard:
-    limits.cpu: 0.2
-    limits.memory: 150Mi
+    limits.cpu: 0.3
+    limits.memory: 500Mi
